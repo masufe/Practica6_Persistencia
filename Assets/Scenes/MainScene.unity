@@ -341,10 +341,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1484407640}
-        m_TargetAssemblyTypeName: MenuSalasManager, Assembly-CSharp
-        m_MethodName: CrearSala
-        m_Mode: 1
+      - m_Target: {fileID: 1484407633}
+        m_TargetAssemblyTypeName: FusionConnector, Assembly-CSharp
+        m_MethodName: StartGame
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -1971,10 +1971,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1484407640}
-        m_TargetAssemblyTypeName: MenuSalasManager, Assembly-CSharp
-        m_MethodName: CrearSala
-        m_Mode: 1
+      - m_Target: {fileID: 1484407633}
+        m_TargetAssemblyTypeName: FusionConnector, Assembly-CSharp
+        m_MethodName: StartGame
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -3356,7 +3356,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &627219661
 RectTransform:
   m_ObjectHideFlags: 0
@@ -7262,8 +7262,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a497b67a82ba4a4283dd7fdd004a176, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  inputNombreJugador: {fileID: 84367865}
-  inputNombreSala: {fileID: 941267934}
 --- !u!1 &1512593040
 GameObject:
   m_ObjectHideFlags: 0
@@ -8544,7 +8542,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1853692752
 MonoBehaviour:
   m_ObjectHideFlags: 0
