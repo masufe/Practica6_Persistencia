@@ -1,16 +1,10 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-
-
 using UnityEngine;
 using TMPro;
 
-public class PanelUIManager : MonoBehaviour
+public class PanelManager : MonoBehaviour
 {
     [Header("Paneles principales")]
-    [SerializeField] private GameObject panelLogin;
-    [SerializeField] private GameObject panelRegistrar;
+    [SerializeField] private GameObject panelAcceso;
     [SerializeField] private GameObject panelPerfil;
     [SerializeField] private GameObject mainMenuPanel;
     [SerializeField] private GameObject mainGamePanel;
@@ -21,57 +15,48 @@ public class PanelUIManager : MonoBehaviour
 
     private void Start()
     {
-        MostrarLogin();
+        MostrarAcceso();
         OcultarError();
     }
 
-    public void MostrarLogin()
+    // Pantalla inicial: login y registro.
+    public void MostrarAcceso()
     {
-        panelLogin.SetActive(true);
-        panelRegistrar.SetActive(false);
+        panelAcceso.SetActive(true);
         panelPerfil.SetActive(false);
         mainMenuPanel.SetActive(false);
         mainGamePanel.SetActive(false);
     }
 
-    public void MostrarRegistro()
-    {
-        panelLogin.SetActive(false);
-        panelRegistrar.SetActive(true);
-        panelPerfil.SetActive(false);
-        mainMenuPanel.SetActive(false);
-        mainGamePanel.SetActive(false);
-    }
-
+    // Mostrar el perfil después de autenticarse.
     public void MostrarPerfil()
     {
-        panelLogin.SetActive(false);
-        panelRegistrar.SetActive(false);
+        panelAcceso.SetActive(false);
         panelPerfil.SetActive(true);
         mainMenuPanel.SetActive(false);
         mainGamePanel.SetActive(false);
     }
 
+    // Mostrar el menú para crear o unirse a una sala.
     public void MostrarMenuPrincipal()
     {
-        panelLogin.SetActive(false);
-        panelRegistrar.SetActive(false);
+        panelAcceso.SetActive(false);
         panelPerfil.SetActive(false);
         mainMenuPanel.SetActive(true);
         mainGamePanel.SetActive(false);
     }
 
-    // Llamar cuando el sistema multijugador confirme
-    // que el jugador ha entrado correctamente en una partida.
+    // Mostrar la partida cuando FusionConnector
+    // confirme que el jugador ha entrado correctamente.
     public void MostrarPartida()
     {
-        panelLogin.SetActive(false);
-        panelRegistrar.SetActive(false);
+        panelAcceso.SetActive(false);
         panelPerfil.SetActive(false);
         mainMenuPanel.SetActive(false);
         mainGamePanel.SetActive(true);
     }
 
+    // Mostrar errores de autenticación o persistencia.
     public void MostrarError(string mensaje)
     {
         errorText.text = mensaje;
