@@ -117,4 +117,26 @@ public class PersistenciaManager : MonoBehaviour
             throw;
         }
     }
+    public async Task RegistrarResultadoPartida(int puntosGanados, bool victoria)
+    {
+        // Recuperamos las estadísticas actuales de la cuenta.
+        DatosJugador datos = await CargarDatosJugador();
+
+        // Sumamos los puntos conseguidos como experiencia.
+        datos.experiencia += Mathf.Max(0, puntosGanados);
+
+        // Sumamos una victoria si el jugador ha quedado primero.
+        if (victoria)
+        {
+            datos.victorias++;
+        }
+
+        // Cada 100 puntos de experiencia se sube un nivel.
+        datos.nivel = (datos.experiencia / 100) + 1;
+
+        // Guardamos las estadísticas actualizadas en Cloud Save.
+        await GuardarDatosJugador(datos);
+
+        Debug.Log("Estadísticas de la partida guardadas correctamente.");
+    }
 }

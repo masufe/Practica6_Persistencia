@@ -9,6 +9,8 @@ using UnityEngine.UI;
 /// </summary>
 public class TriviaManager : NetworkBehaviour, IStateAuthorityChanged
 {
+    private bool resultadoGuardado = false;
+
     [Tooltip("Scriptable object that contains the trivia question.")]
     public TriviaQuestionSet triviaQuestions;
 
@@ -313,6 +315,11 @@ public class TriviaManager : NetworkBehaviour, IStateAuthorityChanged
 
     private void OnTriviaGameStateChanged()
     {
+        if (GameState == TriviaGameState.Intro ||
+            GameState == TriviaGameState.NewRound)
+        {
+            resultadoGuardado = false;
+        }
         // If showin an answer, we show which players got the question correct and increase their score.
         if (GameState == TriviaGameState.Intro || GameState == TriviaGameState.NewRound)
         {
@@ -389,6 +396,19 @@ public class TriviaManager : NetworkBehaviour, IStateAuthorityChanged
         else
         {
             TriviaPlayer.LocalPlayer.Expression = TriviaPlayer.AvatarExpressions.Angry_WrongAnswer;
+        }
+
+        // Guardamos las estadísticas del jugador local una sola vez.
+        if (!resultadoGuardado && TriviaPlayer.LocalPlayer != null)
+        {
+            resultadoGuardado = true;
+
+            bool victoria = winners.Count > 0 &&
+                            winners[0] == TriviaPlayer.LocalPlayer;
+
+            int puntosGanados = TriviaPlayer.LocalPlayer.Score;
+
+            GuardarResultadoLocal(puntosGanados, victoria);
         }
     }
 
@@ -520,6 +540,28 @@ public class TriviaManager : NetworkBehaviour, IStateAuthorityChanged
         if (GameState == TriviaGameState.GameOver)
         {
             startNewGameBtn.SetActive(Runner.IsSharedModeMasterClient);
+        }
+    }
+    private async void GuardarResultadoLocal(int puntos, bool victoria)
+    {
+        try
+        {
+            if (PersistenciaManager.Instance == null)
+            {
+                Debug.LogError("No se encuentra PersistenciaManager.");
+                return;
+            }
+
+            await PersistenciaManager.Instance
+                .RegistrarResultadoPartida(puntos, victoria);
+
+            Debug.Log("Resultado de la partida guardado.");
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogError(
+                "No se pudieron guardar las estadísticas: " + e.Message
+            );
         }
     }
 }
